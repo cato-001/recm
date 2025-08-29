@@ -4,16 +4,36 @@ use num_bigint::BigUint;
 use num_integer::Integer;
 use num_traits::{One, Zero};
 
+pub(crate) struct FactorPrimes {
+    number: BigUint,
+    index: BigUint,
+}
+
+impl Iterator for FactorPrimes {
+    type Item = BigUint;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        if self.number.is_zero() {
+            None
+        } else if self.number.is_one() {
+            None
+        } else if self.number.is_even() {
+            self.number /= 2;
+            BigUint
+        }
+    }
+}
+
 pub(crate) fn factor_primes(number: BigUint) -> (BigUint, BigUint) {
     if number == BigUint::zero() {
-        (BigUint::zero(), BigUint::zero())
+        return (BigUint::zero(), BigUint::zero());
     } else if number == BigUint::one() {
-        (BigUint::one(), BigUint::one())
+        return (BigUint::one(), BigUint::one());
     } else {
         let low_primes = get_low_primes_for_number(number);
         for prime in low_primes {
             if number.mod_floor(&prime) == BigUint::zero() {
-                return (prime.into(), number.div(&prime));
+                (prime.into(), number.div(&prime));
             }
         }
         let prime = BigUint::one();
